@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night-950: #0b0f17;
+  --color-night-900: #111827;
+  --color-ice-50: #f8fafc;
+  --color-ice-200: #e2e8f0;
+  --color-aurora-400: #38bdf8;
+  --color-aurora-500: #22d3ee;
+  --color-orchid-500: #a855f7;
+  --color-orchid-700: #6d28d9;
+  --color-gold-400: #fbbf24;
+}
