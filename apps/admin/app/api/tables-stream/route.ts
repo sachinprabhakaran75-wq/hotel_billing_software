@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireSessionRole } from "../../../lib/auth";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -24,7 +25,12 @@ const defaultTables: HotelTable[] = Array.from({ length: 10 }, (_, i) => ({
 
 export async function GET() {
   try {
-    // Dynamically import to avoid module-level init errors
+    await requireSessionRole(["admin"]);
+  } catch {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
     const { getAdminDb } = await import("@repo/firebase/admin");
     const db = getAdminDb();
     const snapshot = await db
@@ -37,11 +43,10 @@ export async function GET() {
       : snapshot.docs.map((doc) => doc.data() as HotelTable);
 
     return NextResponse.json({ tables, source: "firestore" });
-  } catch (e: any) {
-    // Firebase not available — return empty default tables
+  } catch {
     return NextResponse.json(
-      { tables: defaultTables, source: "simulation", warning: e.message },
-      { status: 200 }
+      { tables: defaultTables, source: "simulation" },
+      { status: 200 },
     );
   }
 }

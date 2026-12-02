@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireSessionRole } from "../../../lib/auth";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -23,6 +24,12 @@ type SettledBill = {
 
 export async function GET() {
   try {
+    await requireSessionRole(["admin"]);
+  } catch {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
     const { getAdminDb } = await import("@repo/firebase/admin");
     const db = getAdminDb();
     const snapshot = await db
@@ -32,13 +39,13 @@ export async function GET() {
       .get();
 
     const bills: SettledBill[] = snapshot.docs.map(
-      (doc) => doc.data() as SettledBill
+      (doc) => doc.data() as SettledBill,
     );
     return NextResponse.json({ bills, source: "firestore" });
-  } catch (e: any) {
+  } catch {
     return NextResponse.json(
-      { bills: [], source: "simulation", warning: e.message },
-      { status: 200 }
+      { bills: [], source: "simulation" },
+      { status: 200 },
     );
   }
 }

@@ -2,6 +2,7 @@ import "@repo/ui/styles.css";
 import "./globals.css";
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
+import { AuthGate } from "../components/AuthGate";
 
 export const metadata: Metadata = {
   title: "Hotel Bill Studio",
@@ -16,7 +17,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${GeistSans.className} antialiased`}>{children}</body>
+      <body className={`${GeistSans.className} antialiased`}>
+        <AuthGate title="Hotel POS Terminal">{children}</AuthGate>
+      </body>
     </html>
   );
 }

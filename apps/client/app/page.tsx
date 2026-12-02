@@ -30,8 +30,8 @@ export default function RestaurantBillingPage() {
   const [settings, setSettings] = useState<RestaurantSettings>({
     companyName: "Royal Taj Hotel & Cafe",
     address: "Premium Plaza, Ground Floor, MG Road, Bangalore",
-    phone: "+91 98765 43210",
-    upiId: "sachin@ybl",
+    phone: "+91 00000 00000",
+    upiId: "merchant@upi",
     cgst: 2.5,
     sgst: 2.5,
     footer: "Thank you for dining with us! Please scan the QR to pay online.",

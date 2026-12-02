@@ -29,4 +29,9 @@ By default:
 ## Environment
 
 Copy `.env.example` to `.env.local` in each app (or at the repo root if you
-prefer) and fill in Firebase values. Never commit real credentials.
+prefer) and fill in Firebase values plus `ADMIN_ACCESS_PIN`, `POS_ACCESS_PIN`,
+and `SESSION_SECRET`. Never commit real credentials.
+
+Deploy `firestore.rules` (`firebase deploy --only firestore:rules`) so direct
+client-SDK Firestore access is denied and all traffic goes through the
+authenticated Next.js server actions and API routes.
